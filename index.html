@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy Policy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Privacy Policy</h1>
+    <p class="sub"></p>
+  </header>
+
+  <main class="container">
+    <article id="content">Loading privacy policy…</article>
+    <noscript>
+      <p>Your browser has JavaScript disabled. You can view the raw file here: <a href="PRIVACY_POLICY.md">PRIVACY_POLICY.md</a></p>
+    </noscript>
+  </main>
+
+  <footer class="footer">&copy; <span id="year"></span></footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@2.4.0/dist/purify.min.js"></script>
+  <script>
+    async function renderMarkdown() {
+      try {
+        const resp = await fetch('PRIVACY_POLICY.md');
+        if (!resp.ok) throw new Error('Could not fetch markdown');
+        const md = await resp.text();
+        const raw = marked.parse(md);
+        const clean = DOMPurify.sanitize(raw);
+        document.getElementById('content').innerHTML = clean;
+      } catch (err) {
+        document.getElementById('content').textContent = 'Failed to load privacy policy.';
+        console.error(err);
+      }
+    }
+    renderMarkdown();
+  </script>
+</body>
+</html>
